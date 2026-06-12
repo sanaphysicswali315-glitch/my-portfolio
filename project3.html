@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project 3 — Clean Portfolio</title>
+    <style>
+        /* Minimal cleaned styles */
+        :root{--accent:#d4ff00;--bg:#0a0a0a;--text:#e0e0e0}
+        *{box-sizing:border-box;margin:0;padding:0}
+        html, body { height: 100%; }
+        body{
+            background: linear-gradient(180deg, #070707 0%, #0f0f12 45%, #070707 100%);
+            color:var(--text);font-family:Inter,Arial,Helvetica,sans-serif;line-height:1.5;
+        }
+        header{padding:2rem;display:flex;justify-content:space-between;align-items:center;position:fixed;top:0;width:100%;z-index:100}
+        nav a{color:var(--text);text-decoration:none;margin-left:1.5rem}
+        .hero{height:100vh;display:flex;flex-direction:column;justify-content:center;padding:2rem}
+        h1{font-size:clamp(2rem,6vw,4rem);margin-bottom:1rem}
+        .highlight{color:var(--accent)}
+        .subtitle{opacity:0;transform:translateY(12px);transition:all .6s ease 0.2s}
+        .cta-btn{margin-top:1rem;display:inline-block;padding:.75rem 1.25rem;border:1px solid var(--text);background:var(--text);color:var(--bg);text-decoration:none}
+        .work-section{padding:6rem 2rem}
+        .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem}
+        .card{background:#111;padding:1.25rem;border-radius:12px;position:relative;overflow:hidden;cursor:pointer;transition:transform .25s ease,box-shadow .25s}
+        .card-img{position:absolute;inset:0;object-fit:cover;opacity:.35}
+        .card.neon .card-img{filter:contrast(1.05) saturate(1.2) brightness(0.95);opacity:.7}
+        .card.neon .card-content h3{color:#ff2dbb;text-shadow:0 0 8px rgba(255,45,187,0.9),0 0 24px rgba(0,255,255,0.18)}
+        .card.neon .card-content p{color:#ffd6ff;opacity:0.95}
+        .card.neon::after{content:'';position:absolute;inset:0;box-shadow:0 0 40px rgba(255,45,187,0.06) inset;border-radius:12px;pointer-events:none}
+        .card-content{position:relative;z-index:2}
+        .reveal{opacity:0;transform:translateY(30px);transition:all .6s ease}
+        .reveal.active{opacity:1;transform:translateY(0)}
+        footer{padding:4rem 2rem;text-align:center;border-top:1px solid #222;margin-top:2rem}
+        @media(max-width:768px){header{padding:1rem}.hero{padding:1rem}}
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">Sana</div>
+        <nav>
+            <a href="portfolio.html">Home</a>
+            <a href="#work">Work</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>I build <span class="highlight">digital dreams</span> into interactive reality.</h1>
+        <p class="subtitle">A hybrid creative blending frontend architecture, motion design, and brand narrative.</p>
+        <a href="#work" class="cta-btn">Explore The Archive</a>
+    </section>
+
+    <section id="work" class="work-section">
+        <h2 style="font-family:monospace;color:var(--accent);margin-bottom:1rem">Selected Works</h2>
+        <div class="grid">
+            <div class="card reveal">
+                <img class="card-img" src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=2564&auto=format&fit=crop" alt="">
+                <div class="card-content">
+                    <h3>Neon Finance</h3>
+                    <p style="color:#aaa">UI/UX Design • Webflow Dev</p>
+                </div>
+            </div>
+            <div class="card reveal neon">
+                <img class="card-img" src="https://images.unsplash.com/photo-1614850523060-8da1d56a37cf?q=80&w=2670&auto=format&fit=crop" alt="">
+                <div class="card-content">
+                    <h3>Cyber Punk</h3>
+                    <p style="color:#ffb6ff">Branding • Packaging</p>
+                </div>
+            </div>
+            <div class="card reveal">
+                <img class="card-img" src="https://images.unsplash.com/photo-1550684848-fac1c5b4e853?q=80&w=2670&auto=format&fit=crop" alt="">
+                <div class="card-content">
+                    <h3>Vapor Wave</h3>
+                    <p style="color:#aaa">3D Motion • WebGL</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" style="padding:4rem 2rem;background:#070707;color:#ddd">
+        <h2 style="font-family:monospace;color:var(--accent);margin-bottom:1rem">PHILOSOPHY</h2>
+        <p style="max-width:60ch">Code is just the skeleton. Design is the skin. Writing is the soul. I craft digital narratives that breathe.</p>
+    </section>
+
+    <footer id="contact">
+        <h2 style="margin-bottom:1rem">Let's Create.</h2>
+        <p style="font-family:monospace;margin-bottom:1rem">alex@example.com</p>
+        <div style="display:flex;justify-content:center;gap:1rem;margin-top:1rem">
+            <a href="#" style="color:#fff">Twitter</a>
+            <a href="#" style="color:#fff">LinkedIn</a>
+            <a href="#" style="color:#fff">GitHub</a>
+        </div>
+        <p style="margin-top:1.5rem;opacity:.6">&copy; 2024 Portfolio</p>
+    </footer>
+
+    <script>
+        // Reveal observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Simple tilt effect for cards
+        document.querySelectorAll('.card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = (e.clientX - rect.left) / rect.width;
+                const y = (e.clientY - rect.top) / rect.height;
+                const rx = (y - 0.5) * 10; // rotateX
+                const ry = (x - 0.5) * -10; // rotateY
+                card.style.transform = `perspective(800px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-6px)`;
+                card.style.boxShadow = '0 20px 40px rgba(0,0,0,0.5)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = '';
+                card.style.boxShadow = '';
+            });
+        });
+
+        // Fade-in subtitle after load
+        window.addEventListener('load', () => {
+            const subtitle = document.querySelector('.subtitle');
+            if (subtitle) subtitle.style.opacity = 1, subtitle.style.transform = 'translateY(0)';
+        });
+    </script>
+</body>
+</html>

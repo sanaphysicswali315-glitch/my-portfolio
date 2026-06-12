@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SANA - Multi-Talented Creator & Developer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* ======================================== SANA'S PORTFOLIO ======================================== */
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --primary: #ff3366;
+            --secondary: #6633ff;
+            --accent: #00ffcc;
+            --accent2: #ffaa00;
+            --blue: #3388ff;
+            --dark: #08080c;
+            --dark2: #101018;
+            --dark3: #1a1a24;
+            --light: #f0f0f4;
+            --glass: rgba(255,255,255,0.06);
+            --glass-border: rgba(255,255,255,0.1);
+        }
+        
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Outfit', sans-serif; background: linear-gradient(180deg,#07080a 0%, #0f1114 50%, #07080a 100%); color: var(--light); min-height: 100vh; }
+        
+        /* ======================================== BACKGROUND ======================================== */
+        
+        .bg-effects { position: fixed; inset: 0; z-index: -1; }
+        
+        .bg-gradient {
+            position: absolute; width: 100%; height: 100%;
+            background: 
+                radial-gradient(ellipse at 20% 15%, rgba(255,51,102,0.18) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 75%, rgba(102,51,255,0.18) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(0,255,204,0.08) 0%, transparent 50%);
+        }
+        
+        .bg-grid {
+            position: absolute; width: 100%; height: 100%;
+            background-image: linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+                          linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+        
+        .floating-orb {
+            position: absolute; border-radius: 50%; filter: blur(100px);
+            animation: orbFloat 25s infinite ease-in-out;
+        }
+        
+        .orb1 { width: 500px; height: 500px; background: rgba(255,51,102,0.15); top: 0; left: -10%; }
+        .orb2 { width: 400px; height: 400px; background: rgba(102,51,255,0.15); bottom: -10%; right: -5%; animation-delay: -8s; }
+        .orb3 { width: 300px; height: 300px; background: rgba(0,255,204,0.1); top: 40%; left: 50%; animation-delay: -15s; }
+        
+        @keyframes orbFloat {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(40px, -40px) scale(1.1); }
+            66% { transform: translate(-30px, 30px) scale(0.95); }
+        }
+        
+        /* ======================================== NAVIGATION ======================================== */
+        
+        nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            padding: 1.2rem 4rem; display: flex; justify-content: space-between; align-items: center;
+            background: rgba(8,8,12,0.85); backdrop-filter: blur(25px); border-bottom: 1px solid var(--glass-border);
+        }
+        
+        .nav-logo { font-size: 1.7rem; font-weight: 800; letter-spacing: -0.5px; }
+        .nav-logo span { background: linear-gradient(135deg, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        
+        .nav-links { display: flex; gap: 2.5rem; }
+        .nav-links a { color: var(--light); text-decoration: none; font-size: 0.95rem; opacity: 0.7; transition: 0.3s; position: relative; }
+        .nav-links a:hover, .nav-links a.active { opacity: 1; }
+        .nav-links a::after { content: ''; position: absolute; bottom: -6px; left: 0; width: 0; height: 2px; background: var(--primary); transition: 0.3s; }
+        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+        
+        .nav-cta {
+            padding: 0.65rem 1.5rem; border-radius: 30px; border: none;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white; font-weight: 600; cursor: pointer; transition: 0.3s;
+        }
+        
+        .nav-cta:hover { transform: scale(1.05); box-shadow: 0 10px 35px rgba(255,51,102,0.35); }
+        
+        .menu-toggle { display: none; font-size: 1.6rem; cursor: pointer; }
+
+        .update-badge {
+            margin-left: 0.6rem; padding: 0.25rem 0.6rem; background: linear-gradient(90deg,var(--primary),var(--secondary));
+            color: white; border-radius: 12px; font-size: 0.75rem; font-weight: 700;
+        }
+        
+        @media (max-width: 900px) {
+            .nav-links { display: none; }
+            .menu-toggle { display: block; }
+            nav { padding: 1rem 1.5rem; }
+        }
+        
+        /* ======================================== HERO SECTION ======================================== */
+        
+        .hero {
+            min-height: 100vh; display: flex; align-items: center;
+            padding: 7rem 4rem 4rem; position: relative;
+        }
+        
+        .hero-content { max-width: 650px; position: relative; z-index: 1; }
+        
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 0.6rem;
+            padding: 0.5rem 1rem; background: var(--glass); border: 1px solid var(--glass-border);
+            border-radius: 30px; font-size: 0.85rem; margin-bottom: 1.5rem; animation: fadeInUp 0.8s ease;
+        }
+        
+        .pulse-dot {
+            width: 8px; height: 8px; background: var(--accent); border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(0.8); } }
+        
+        .hero h1 {
+            font-size: clamp(2.8rem, 7vw, 4.5rem); font-weight: 800; line-height: 1.1;
+            margin-bottom: 1.5rem; animation: fadeInUp 0.8s ease 0.1s backwards;
+        }
+        
+        .hero h1 .gradient-text {
+            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        
+        .hero p {
+            font-size: 1.15rem; line-height: 1.8; opacity: 0.7; margin-bottom: 2.2rem;
+            max-width: 520px; animation: fadeInUp 0.8s ease 0.2s backwards;
+        }
+        
+        .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; animation: fadeInUp 0.8s ease 0.3s backwards; }
+        
+        .btn {
+            padding: 1rem 2.2rem; border-radius: 12px; border: none;
+            font-size: 1rem; font-weight: 600; cursor: pointer;
+            transition: 0.3s; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+        
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(255,51,102,0.35); }
+        
+        .btn-glass {
+            background: var(--glass); border: 1px solid var(--glass-border); color: var(--light);
+        }
+        
+        .btn-glass:hover { background: rgba(255,255,255,0.12); }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Hero Visual Cards */
+        .hero-visual {
+            position: absolute; right: 5%; top: 50%; transform: translateY(-50%);
+            width: 420px; height: 420px;
+        }
+        
+        .visual-orb {
+            position: absolute; width: 100%; height: 100%;
+            border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--secondary));
+            filter: blur(80px); opacity: 0.4;
+        }
+        
+        .visual-card {
+            position: absolute; background: var(--dark2); border: 1px solid var(--glass-border);
+            border-radius: 18px; padding: 1.4rem; transition: 0.4s;
+        }
+        
+        .visual-card:nth-child(1) { width: 190px; top: 8%; left: 8%; transform: rotate(-8deg); animation: visFloat 5s ease-in-out infinite; }
+        .visual-card:nth-child(2) { width: 210px; top: 38%; right: 2%; transform: rotate(4deg); animation: visFloat 5s ease-in-out infinite 1.5s; }
+        .visual-card:nth-child(3) { width: 170px; bottom: 12%; left: 15%; transform: rotate(-4deg); animation: visFloat 5s ease-in-out infinite 3s; }
+        
+        @keyframes visFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+        
+        .visual-card-icon { font-size: 2.2rem; margin-bottom: 0.5rem; }
+        .visual-card h4 { font-size: 0.9rem; margin-bottom: 0.3rem; }
+        .visual-card p { font-size: 0.75rem; opacity: 0.6; }
+        
+        @media (max-width: 1100px) { .hero-visual { display: none; } .hero { justify-content: center; text-align: center; } .hero p { margin: 0 auto 2rem; } .hero-buttons { justify-content: center; } }
+        
+        /* ======================================== SECTION STYLES ======================================== */
+        
+        .section { padding: 6rem 4rem; }
+        
+        .section-header { text-align: center; margin-bottom: 4rem; }
+        
+        .section-label {
+            font-family: 'Space Mono', monospace; font-size: 0.85rem;
+            color: var(--primary); margin-bottom: 0.5rem; display: block; letter-spacing: 2px;
+        }
+        
+        .section-title { font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 700; }
+        
+        /* ======================================== ABOUT SECTION ======================================== */
+        
+        .about-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 1.5rem; max-width: 1150px; margin: 0 auto;
+        }
+        
+        .about-card {
+            background: var(--dark2); border: 1px solid var(--glass-border);
+            border-radius: 20px; padding: 1.8rem; transition: 0.3s;
+        }
+        
+        .about-card:hover { transform: translateY(-5px); border-color: var(--primary); box-shadow: 0 20px 50px rgba(255,51,102,0.12); }
+        
+        .about-icon {
+            width: 55px; height: 55px; border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.6rem; margin-bottom: 1rem;
+        }
+        
+        .about-card h3 { font-size: 1.25rem; margin-bottom: 0.7rem; }
+        .about-card p { opacity: 0.7; line-height: 1.7; }
+        
+        /* ======================================== PROJECTS SECTION ======================================== */
+        
+        .projects-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 2rem; max-width: 1250px; margin: 0 auto;
+        }
+        
+        .project-card {
+            background: var(--dark2); border-radius: 24px; overflow: hidden;
+            border: 1px solid var(--glass-border); transition: 0.4s;
+        }
+        
+        .project-card:hover { transform: translateY(-10px); box-shadow: 0 30px 60px rgba(0,0,0,0.4); }
+        
+        .project-preview {
+            height: 210px; position: relative; background: var(--dark3); overflow: hidden;
+        }
+
+        .project-preview img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        
+        .project-preview canvas { width: 100%; height: 100%; }
+        
+        .project-preview .preview-bg {
+            width: 100%; height: 100%; display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+        }
+        
+        .preview-gradient-1 { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); }
+        .preview-gradient-2 { background: linear-gradient(135deg, #0c0c0c 0%, #18181b 100%); }
+        .preview-gradient-3 { background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 100%); }
+        
+        .project-badge {
+            position: absolute; top: 1rem; left: 1rem;
+            padding: 0.35rem 0.8rem; border-radius: 20px;
+            font-size: 0.7rem; font-weight: 600;
+        }
+        
+        .project-content { padding: 1.5rem; }
+        .project-content h3 { font-size: 1.35rem; margin-bottom: 0.5rem; }
+        .project-content p { opacity: 0.7; line-height: 1.6; margin-bottom: 1rem; }
+        
+        .project-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+        .project-tag { padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.7rem; background: var(--glass); }
+        
+        .project-link {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            color: var(--primary); text-decoration: none; font-weight: 600;
+            transition: 0.3s;
+        }
+        
+        .project-link:hover { gap: 0.8rem; }
+        
+        /* ======================================== SKILLS SECTION ======================================== */
+        
+        .skills-section { background: var(--dark2); border-top: 1px solid var(--glass-border); border-bottom: 1px solid var(--glass-border); }
+        
+        .skills-container { max-width: 1100px; margin: 0 auto; }
+        
+        .skills-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+        
+        .skill-category h3 { font-size: 1.1rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+        
+        .skill-tags { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+        
+        .skill-tag {
+            padding: 0.5rem 1rem; background: var(--glass); border: 1px solid var(--glass-border);
+            border-radius: 25px; font-size: 0.85rem; transition: 0.3s;
+        }
+        
+        .skill-tag:hover { background: var(--primary); border-color: var(--primary); }
+        
+        /* ======================================== CONTACT SECTION ======================================== */
+        
+        .contact-section { text-align: center; }
+        
+        .contact-grid {
+            display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; margin-top: 2rem;
+        }
+        
+        .contact-item {
+            width: 60px; height: 60px; border-radius: 16px;
+            background: var(--glass); border: 1px solid rgba(255,255,255,0.08);
+            display: flex; align-items: center; justify-content: center; font-size: 1.2rem; transition: 0.25s;
+        }
+
+        .contact-item:hover { transform: translateY(-6px); opacity: 0.98; }
+
+        /* Footer */
+        footer { padding: 3rem 4rem; text-align: center; color: rgba(255,255,255,0.6); }
+
+        /* Utility */
+        .container { max-width: 1200px; margin: 0 auto; }
+    </style>
+</head>
+<body>
+    <div class="bg-effects">
+        <div class="bg-gradient"></div>
+        <div class="bg-grid"></div>
+        <div class="floating-orb orb1"></div>
+        <div class="floating-orb orb2"></div>
+        <div class="floating-orb orb3"></div>
+    </div>
+
+    <nav>
+        <div style="display:flex;align-items:center;gap:0.6rem">
+            <div class="nav-logo">Sana</div>
+            <div class="update-badge">UPDATED</div>
+        </div>
+        <div class="nav-links">
+            <a href="#home" class="active">Home</a>
+            <a href="#about">About</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </div>
+        <button class="nav-cta">Hire Me</button>
+        <div class="menu-toggle">☰</div>
+    </nav>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <div class="hero-badge"><span class="pulse-dot"></span> Available for freelance</div>
+                <h1>Hello, I'm <span class="gradient-text">Sana</span><br>I build delightful web experiences.</h1>
+                <p>Multi-talented creator & developer focusing on accessible, beautiful interfaces and performant frontend experiences.</p>
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn btn-primary">View Projects</a>
+                    <a href="#contact" class="btn btn-glass">Get in touch</a>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="visual-orb"></div>
+                <div class="visual-card" style="left:8%;top:8%;">
+                    <h4>Design</h4>
+                    <p>UI/UX and visual design for modern web apps.</p>
+                </div>
+                <div class="visual-card" style="right:2%;top:38%;">
+                    <div class="visual-card-icon">⚙️</div>
+                    <h4>Engineering</h4>
+                    <p>Interactive interfaces and component-driven apps.</p>
+                </div>
+                <div class="visual-card" style="left:15%;bottom:12%;">
+                    <h4>Product</h4>
+                    <p>Shipping polished products end-to-end.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="section">
+            <div class="section-header">
+                <span class="section-label">ABOUT</span>
+                <h2 class="section-title">Who I am</h2>
+            </div>
+            <div class="about-grid container">
+                <div class="about-card">
+                    <div class="about-icon">👩‍💻</div>
+                    <h3>Frontend Developer</h3>
+                    <p>I craft performant, accessible web applications with attention to detail and delightful interactions.</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-icon">🎯</div>
+                    <h3>Product Mindset</h3>
+                    <p>I focus on solving user problems with pragmatic engineering and design tradeoffs.</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-icon">📦</div>
+                    <h3>Graphic Designer</h3>
+                    <p>Comfortable across visual design, branding, and creating assets for web and print.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="section">
+            <div class="section-header">
+                <span class="section-label">WORK</span>
+                <h2 class="section-title">Selected Projects</h2>
+            </div>
+            <div class="projects-grid container">
+                <div class="project-card">
+                    <div class="project-preview preview-gradient-1">
+                        <div class="project-badge">EduSim Lab</div>
+                        <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=1600&auto=format&fit=crop" alt="EduSim preview">
+                    </div>
+                    <div class="project-content">
+                        <h3>Interactive Physics Simulator</h3>
+                        <p>Visualize gravity, collisions, and waves in real-time — great for learning and demos.</p>
+                        <a class="project-link" href="projectalpha.html">Open project →</a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-preview preview-gradient-2">
+                        <div class="project-badge">EduVerse</div>
+                        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1600&auto=format&fit=crop" alt="EduVerse preview">
+                    </div>
+                    <div class="project-content">
+                        <h3>EduVerse — Interactive Learning</h3>
+                        <p>An interactive learning platform focused on engaging, gamified lessons.</p>
+                        <a class="project-link" href="project2.html">Open project →</a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-preview preview-gradient-3">
+                        <div class="project-badge">Clean Portfolio</div>
+                        <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1600&auto=format&fit=crop" alt="Clean Portfolio preview">
+                    </div>
+                    <div class="project-content">
+                        <h3>Clean Portfolio</h3>
+                        <p>A minimal, polished portfolio template with subtle motion and reveal effects.</p>
+                        <a class="project-link" href="project3.html">Open project →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section contact-section">
+            <div class="section-header">
+                <span class="section-label">CONTACT</span>
+                <h2 class="section-title">Let's build something</h2>
+            </div>
+            <div class="contact-grid">
+                <a href="/contact.html" class="contact-item">✉️</a>
+                <a href="/contact.html" class="contact-item">🐦</a>
+                <a href="/contact.html" class="contact-item">💼</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">© <strong>Sana </strong> — Built with care.</div>
+    </footer>
+
+    <script>
+        // Small script: highlight nav links on scroll
+        const links = document.querySelectorAll('.nav-links a');
+        document.addEventListener('scroll', () => {
+            const sections = ['home','about','projects','contact'];
+            let current = 'home';
+            sections.forEach(id => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                const rect = el.getBoundingClientRect();
+                if (rect.top <= 120) current = id;
+            });
+            links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#'+current));
+        });
+    </script>
+</body>
+</html>
